@@ -18,25 +18,23 @@ Together, this is a small activity log that connects what you did with what you 
 
 ## Current architecture
 
-This is the as-is picture. Update it when a refactor moves a responsibility out of `app.py`.
+This is the as-is picture. Every handler repeats a timing and counter block that updates `REQUESTS`. All JSON files shown below are in `data/`. Update this diagram when a refactor moves a responsibility out of `app.py`.
 
 ```mermaid
-graph TB
+flowchart TB
     client[HTTP client]
-
-    subgraph Handlers
-        getAct[GET activities]
-        postAct[POST activities]
-        postLog[POST log]
-        undo[POST undo]
-        getNotes[GET notices]
-        getCal[GET calories]
-        postUser[POST user]
-        stats[GET stats]
-        targets[GET targets]
+    subgraph routes[Flask handlers in app.py]
+        getAct[GET /activities]
+        postAct[POST /activities]
+        postLog[POST /log]
+        undo[POST /log/undo]
+        getNotes[GET /notices]
+        getCal[GET /calories]
+        postUser[POST /user]
+        stats[GET /stats]
+        targets[GET /targets]
     end
-
-    client --> Handlers
+    client --> routes
     getAct ~~~ postAct
     postAct ~~~ postLog
     postLog ~~~ undo
@@ -46,24 +44,19 @@ graph TB
     postUser ~~~ stats
     stats ~~~ targets
 
-    getAct -->|reads| a1[activities.json]
-    postAct -->|writes| a2[activities.json]
-    postLog -->|reads| a3[activities.json]
-    postLog -->|writes| logs1[logs.json]
-    postLog -->|writes| notes1[notices.json]
-    undo -->|writes| logs2[logs.json]
-    getNotes -->|reads| notes2[notices.json]
-    getCal -->|reads| logs3[logs.json]
-    getCal -->|reads| a4[activities.json]
-    postUser -->|writes| user1[user.json]
-    stats -->|reads| requests[REQUESTS]
-    targets -->|reads| user2[user.json]
-    targets -->|reads| logs4[logs.json]
-    targets -->|reads| a5[activities.json]
-    targets --> bands[LIFESTYLE_ACTIVITY]
-    bands --> names[ACTIVITY_FOR_API]
-    names -->|calls| macros[Macros API]
-    Handlers -->|each call updates| requests
+    getAct --> a1[Read activities.json]
+    postAct --> a2[Read and write activities.json]
+    postLog --> l1["Read activities.json<br/>Read and write logs.json and notices.json"]
+    undo --> l2[Read and write logs.json]
+    getNotes --> n2[Read notices.json]
+    getCal --> c1[Read logs.json and activities.json]
+    postUser --> u1[Write user.json]
+    stats --> requestStats[Read REQUESTS in memory]
+    targets --> inputs[Read user.json, logs.json, and activities.json]
+    targets --> weekly["Sum exercise calories<br/>and scale to a week"]
+    weekly --> bands["Compare with LIFESTYLE_ACTIVITY<br/>total-energy minimums"]
+    bands --> names[Translate with ACTIVITY_FOR_API]
+    names -->|HTTP request| macros["Public macros API<br/>returns daily targets"]
 ```
 
 ## What it does
