@@ -25,6 +25,11 @@ flowchart TB
     client[HTTP client]
     requestLog["request_log decorator<br/>decorators/request_log.py"]
     requestStats["Requests singleton<br/>singleton/requests.py"]
+    recordFactory["Concrete creators<br/>factories/records.py"]
+    caloriesBuilder["Calories response builder<br/>builders/calories_response.py"]
+    dataModels["Dataclasses<br/>models/data.py"]
+    modelEnums["String enums<br/>models/enums.py"]
+    modelConstants["Shared mappings<br/>models/const.py<br/>LIFESTYLE_ACTIVITY and ACTIVITY_FOR_API"]
     subgraph routes[Flask handlers in app.py]
         getAct[GET /activities]
         postAct[POST /activities]
@@ -39,6 +44,7 @@ flowchart TB
     client --> requestLog
     requestLog --> routes
     requestLog -->|updates| requestStats
+    stats -->|reads| requestStats
     getAct ~~~ postAct
     postAct ~~~ postLog
     postLog ~~~ undo
@@ -48,6 +54,20 @@ flowchart TB
     postUser ~~~ stats
     stats ~~~ targets
 
+    getAct --> recordFactory
+    postAct --> recordFactory
+    postLog --> recordFactory
+    undo --> recordFactory
+    getNotes --> recordFactory
+    getCal --> recordFactory
+    postUser --> recordFactory
+    stats --> recordFactory
+    targets --> recordFactory
+    recordFactory --> dataModels
+    getCal --> caloriesBuilder
+    caloriesBuilder --> dataModels
+    dataModels --> modelEnums
+
     getAct --> a1[Read activities.json]
     postAct --> a2[Read and write activities.json]
     postLog --> l1["Read activities.json<br/>Read and write logs.json and notices.json"]
@@ -55,11 +75,11 @@ flowchart TB
     getNotes --> n2[Read notices.json]
     getCal --> c1[Read logs.json and activities.json]
     postUser --> u1[Write user.json]
-    stats -->|reads| requestStats
     targets --> inputs[Read user.json, logs.json, and activities.json]
     targets --> weekly["Sum exercise calories<br/>and scale to a week"]
-    weekly --> bands["Compare with LIFESTYLE_ACTIVITY<br/>total-energy minimums"]
-    bands --> names[Translate with ACTIVITY_FOR_API]
+    weekly --> modelConstants
+    modelConstants --> bands["Compare with lifestyle<br/>total-energy minimums"]
+    bands --> names[Translate activity level]
     names -->|HTTP request| macros["Public macros API<br/>returns daily targets"]
 ```
 

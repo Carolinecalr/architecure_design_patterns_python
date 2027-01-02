@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 
 from flask import Flask, jsonify, request
 
+from builders.calories_response import CaloriesResponseBuilder
 from decorators.request_log import request_log
 from factories.records import (
     burned_calories,
@@ -15,7 +16,6 @@ from factories.records import (
     create_activity_request,
     create_activity_response,
     create_calories_log,
-    create_calories_response,
     create_error,
     create_log_records,
     create_log_request,
@@ -112,7 +112,7 @@ def log_activity():
     logs.append(entry)
     _write_json("data/logs.json", [asdict(row) for row in logs])
 
-    print("saved", asdict(entry), "burned", calories)
+    print("saved", entry, "burned", calories)
 
     now = datetime.now()
     week_start = now - timedelta(days=7)
@@ -164,7 +164,7 @@ def undo_log():
 
     removed = logs.pop()
     _write_json("data/logs.json", [asdict(row) for row in logs])
-    print("undid", asdict(removed))
+    print("undid", removed)
     return jsonify(asdict(removed)), 200
 
 
@@ -237,7 +237,7 @@ def add_activity():
     activities.append(activity)
     _write_json("data/activities.json", [asdict(row) for row in activities])
 
-    print("saved activity", asdict(activity))
+    print("saved activity", activity)
     response = create_activity_response(activity)
     return jsonify(asdict(response)), 201
 
@@ -277,8 +277,11 @@ def calories():
         total += burned
         matched.append(create_calories_log(item, burned))
 
-    response = create_calories_response(incoming.period, start, now, total, matched)
-    return jsonify(response.to_dict())
+    builder = CaloriesResponseBuilder()
+    builder.set_window(incoming.period, start, now)
+    builder.add_totals(total, len(matched))
+    builder.add_logs(matched)
+    return jsonify(builder.get_result().to_dict())
 
 
 @app.route("/user", methods=["POST"])

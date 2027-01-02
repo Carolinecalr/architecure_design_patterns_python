@@ -1,4 +1,3 @@
-from datetime import datetime
 from typing import Any, List, Mapping, Union
 
 from models.const import CAL_PER_HOUR
@@ -8,7 +7,6 @@ from models.data import (
     ActivityRequest,
     ActivityResponse,
     CaloriesLog,
-    CaloriesResponse,
     ErrorResponse,
     LogRequest,
     LogResponse,
@@ -172,23 +170,6 @@ def create_calories_log(log: LogRow, calories: int) -> CaloriesLog:
         minutes=log.minutes,
         logged_at=log.logged_at,
         calories=calories,
-    )
-
-
-def create_calories_response(
-    period: Period,
-    start: datetime,
-    end: datetime,
-    total_calories: int,
-    logs: List[CaloriesLog],
-) -> CaloriesResponse:
-    return CaloriesResponse(
-        period=period,
-        window_from=start.strftime("%Y-%m-%dT%H:%M:%S"),
-        to=end.strftime("%Y-%m-%dT%H:%M:%S"),
-        total_calories=total_calories,
-        count=len(logs),
-        logs=logs,
     )
 
 
