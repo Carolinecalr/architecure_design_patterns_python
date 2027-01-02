@@ -18,11 +18,13 @@ Together, this is a small activity log that connects what you did with what you 
 
 ## Current architecture
 
-This is the as-is picture. Every handler repeats a timing and counter block that updates `REQUESTS`. All JSON files shown below are in `data/`. Update this diagram when a refactor moves a responsibility out of `app.py`.
+The shared request decorator records timing and updates one `Requests` singleton; `GET /stats` reads that same instance. All JSON files shown below are in `data/`.
 
 ```mermaid
 flowchart TB
     client[HTTP client]
+    requestLog["request_log decorator<br/>decorators/request_log.py"]
+    requestStats["Requests singleton<br/>singleton/requests.py"]
     subgraph routes[Flask handlers in app.py]
         getAct[GET /activities]
         postAct[POST /activities]
@@ -34,7 +36,9 @@ flowchart TB
         stats[GET /stats]
         targets[GET /targets]
     end
-    client --> routes
+    client --> requestLog
+    requestLog --> routes
+    requestLog -->|updates| requestStats
     getAct ~~~ postAct
     postAct ~~~ postLog
     postLog ~~~ undo
@@ -51,7 +55,7 @@ flowchart TB
     getNotes --> n2[Read notices.json]
     getCal --> c1[Read logs.json and activities.json]
     postUser --> u1[Write user.json]
-    stats --> requestStats[Read REQUESTS in memory]
+    stats -->|reads| requestStats
     targets --> inputs[Read user.json, logs.json, and activities.json]
     targets --> weekly["Sum exercise calories<br/>and scale to a week"]
     weekly --> bands["Compare with LIFESTYLE_ACTIVITY<br/>total-energy minimums"]

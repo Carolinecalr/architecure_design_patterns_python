@@ -1,0 +1,124 @@
+%PDF-1.3
+%ABCD ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Carolinecalr/architecure_design_patterns_python)
+>> /Border [ 0 0 0 ] /Rect [ 119.338 513.8898 348.1015 526.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Carolinecalr/architecure_design_patterns_python/tree/02-decorator-singleton)
+>> /Border [ 0 0 0 ] /Rect [ 162.514 489.8898 267.556 502.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/Annots [ 4 0 R 5 0 R ] /Contents 10 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (Caroline Mutasa) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Class 2 - Decorator and Singleton) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 1 /Kids [ 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Length 2185
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+BT /F2 18 Tf 21.6 TL ET
+BT 1 0 0 1 55 781.8898 Tm (Class 2 - Decorator and Singleton) Tj T* ET
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 55 749.8898 Tm (Name:) Tj T* ET
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 95 749.8898 Tm (Caroline Mutasa) Tj T* ET
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 55 719.8898 Tm (In this class I refactored the calorie app to remove the repeated request-counting and timing code from) Tj T* ET
+BT 1 0 0 1 55 704.8898 Tm (the nine Flask routes. I added a request_log decorator, first sharing the REQUESTS dictionary, and then) Tj T* ET
+BT 1 0 0 1 55 689.8898 Tm (replaced that dictionary with a Requests singleton accessed through get_instance\(\). The /stats route) Tj T* ET
+BT 1 0 0 1 55 674.8898 Tm (reads the same instance, and its response continues to show the previous request's duration.) Tj T* ET
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 55 646.8898 Tm (The decorator may know the request path and the clock so it can count and time requests. It forwards) Tj T* ET
+BT 1 0 0 1 55 631.8898 Tm (the call and records the duration even if the handler raises an error. It should not decide calories,) Tj T* ET
+BT 1 0 0 1 55 616.8898 Tm (notices, or diet targets; those responsibilities stay with the route handlers.) Tj T* ET
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 55 588.8898 Tm (I updated the Mermaid architecture diagram in the README to show the client passing through the) Tj T* ET
+BT 1 0 0 1 55 573.8898 Tm (shared decorator, the decorator updating the singleton, and /stats reading it. I ran python -m unittest) Tj T* ET
+BT 1 0 0 1 55 558.8898 Tm (test_e2e.py -v after each refactor; all 8 tests passed both times. I also ran Ruff checks on the updated) Tj T* ET
+BT 1 0 0 1 55 543.8898 Tm (Python files.) Tj T* ET
+BT /F2 10.5 Tf 12.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 55 515.8898 Tm (Repository:) Tj T* ET
+BT /F1 10.5 Tf 12.6 TL ET
+.05 .25 .6 rg
+BT 1 0 0 1 119.338 515.8898 Tm (Carolinecalr/architecure_design_patterns_python) Tj T* ET
+BT /F2 10.5 Tf 12.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 55 491.8898 Tm (Assignment branch:) Tj T* ET
+BT /F1 10.5 Tf 12.6 TL ET
+.05 .25 .6 rg
+BT 1 0 0 1 162.514 491.8898 Tm (02-decorator-singleton) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000538 00000 n 
+0000000782 00000 n 
+0000001010 00000 n 
+0000001078 00000 n 
+0000001370 00000 n 
+0000001429 00000 n 
+trailer
+<<
+/ID 
+[<a2bb6b01124383b059ef005b50cb883f><a2bb6b01124383b059ef005b50cb883f>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 11
+>>
+startxref
+3666
+%%EOF
